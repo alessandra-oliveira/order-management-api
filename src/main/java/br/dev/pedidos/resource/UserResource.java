@@ -1,6 +1,8 @@
 package br.dev.pedidos.resource;
 
-import br.dev.pedidos.dto.Views.*;
+import br.dev.pedidos.dto.request.UserCreateRequestDTO;
+import br.dev.pedidos.dto.request.UserUpdateRequestDTO;
+import br.dev.pedidos.dto.response.UserResponseDTO;
 import br.dev.pedidos.service.UserService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -16,25 +18,25 @@ public class UserResource {
     private final UserService service;
 
     @GetMapping
-    public List<UserView> list() {
+    public List<UserResponseDTO> list() {
         return service.list();
     }
 
     @GetMapping("/{id}")
-    public UserView get(@PathVariable Long id) {
+    public UserResponseDTO get(@PathVariable Long id) {
         return service.get(id);
     }
 
     @PostMapping
-    public ResponseEntity<UserView> create(@Valid @RequestBody CreateUserInput input) {
-        UserView created = service.create(input);
+    public ResponseEntity<UserResponseDTO> create(@Valid @RequestBody UserCreateRequestDTO input) {
+        UserResponseDTO created = service.create(input);
         var uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
             .buildAndExpand(created.id()).toUri();
         return ResponseEntity.created(uri).body(created);
     }
 
     @PutMapping("/{id}")
-    public UserView update(@PathVariable Long id, @Valid @RequestBody UserInput input) {
+    public UserResponseDTO update(@PathVariable Long id, @Valid @RequestBody UserUpdateRequestDTO input) {
         return service.update(id, input);
     }
 

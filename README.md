@@ -54,7 +54,7 @@ classDiagram
 
 - **Item do pedido.** A combinação de pedido e produto identifica o item. Duas unidades do mesmo produto ocupam uma linha com quantidade 2.
 - **Valores monetários.** Uso `BigDecimal` para multiplicar o preço pela quantidade e somar os subtotais sem depender da representação binária de ponto flutuante.
-- **Respostas da API.** Os [DTOs](src/main/java/br/dev/pedidos/dto/Views.java) definem o que aparece no JSON. Por exemplo, um pedido inclui o cliente, mas o cliente dentro desse pedido não traz de volta a lista de compras.
+- **DTOs.** Os [DTOs de entrada](src/main/java/br/dev/pedidos/dto/request) validam os dados de cadastro e atualização. Os [DTOs de saída](src/main/java/br/dev/pedidos/dto/response) definem o que aparece no JSON. Por exemplo, um pedido inclui o cliente, mas o cliente dentro desse pedido não traz de volta a lista de compras.
 
 ## Endpoints
 

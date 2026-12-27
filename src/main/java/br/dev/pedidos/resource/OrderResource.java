@@ -1,6 +1,6 @@
 package br.dev.pedidos.resource;
 
-import br.dev.pedidos.dto.Views.*;
+import br.dev.pedidos.dto.response.OrderResponseDTO;
 import br.dev.pedidos.service.OrderService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -13,12 +13,12 @@ public class OrderResource {
     private final OrderService service;
 
     @GetMapping
-    public List<OrderView> list() {
+    public List<OrderResponseDTO> list() {
         return service.list();
     }
 
     @GetMapping("/{id}")
-    public OrderView get(@PathVariable Long id) {
+    public OrderResponseDTO get(@PathVariable Long id) {
         return service.get(id);
     }
 }

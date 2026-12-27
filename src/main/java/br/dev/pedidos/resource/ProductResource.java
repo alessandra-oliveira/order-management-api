@@ -1,6 +1,6 @@
 package br.dev.pedidos.resource;
 
-import br.dev.pedidos.dto.Views.*;
+import br.dev.pedidos.dto.response.ProductResponseDTO;
 import br.dev.pedidos.service.ProductService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -13,12 +13,12 @@ public class ProductResource {
     private final ProductService service;
 
     @GetMapping
-    public List<ProductView> list() {
+    public List<ProductResponseDTO> list() {
         return service.list();
     }
 
     @GetMapping("/{id}")
-    public ProductView get(@PathVariable Long id) {
+    public ProductResponseDTO get(@PathVariable Long id) {
         return service.get(id);
     }
 }
